@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOG - Fun Offline Games</title>
+  <link rel="icon" href="favicon.png" type="image/x-icon">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Press Start 2P", monospace;
+      background: radial-gradient(circle at top, #1c1c1c, #0a0a0a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #e0e0e0;
+      text-shadow: 2px 2px 0 #333;
+    }
+
+    .fog-logo {
+      font-size: 64px;
+      letter-spacing: 5px;
+      color: #9fe8ff;
+      text-shadow: 2px 2px 0 #444;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #4ef7ff, 0 0 15px #4ef7ff; }
+      to { text-shadow: 0 0 15px #4ef7ff, 0 0 30px #4ef7ff; }
+    }
+
+    p {
+      max-width: 600px;
+      line-height: 1.6;
+      color: #ccc;
+      margin: 20px;
+      font-size: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 25px;
+      margin-top: 20px;
+      color: #111;
+      background-color: #9fe8ff;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      border: 2px solid #4ef7ff;
+      font-size: 12px;
+    }
+
+    .btn:hover {
+      background-color: #4ef7ff;
+      box-shadow: 0 0 15px #4ef7ff;
+      transform: scale(1.05);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 10px;
+      color: #555;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg"></canvas>
+
+  <div class="fog-logo">"FOG" <br>[By MZT]</div>
+  <h1>Fun Offline Games</h1>
+  <p>
+    Welcome to <strong>FOG</strong> — where gaming doesn’t need an internet connection.  
+    Our mission is simple: create fun, lightweight, and creative games that you can enjoy anytime, anywhere — even offline.  
+    Whether you love classic pixel adventures or casual time-killers, FOG delivers entertainment that’s always within reach.
+    This website was created by Mohammad Zia Tariq.
+  </p>
+
+  <a class="btn" href="https://drive.google.com/file/d/1QFGJIfwEoFQm15BVQF6gc16GQ6bgcFKf/view?usp=drive_link" target="_blank" download>Download Game</a>
+
+
+  <footer>© 2025 FOG — Fun Offline Games. All Rights Reserved.</footer>
+
+  <script>
+    // Background animation (simple floating fog particles)
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    const fogs = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Fog {
+      constructor() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.r = 60 + Math.random() * 100;
+        this.dx = (Math.random() - 0.5) * 0.3;
+        this.dy = (Math.random() - 0.5) * 0.3;
+        this.alpha = 0.05 + Math.random() * 0.1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        const gradient = ctx.createRadialGradient(this.x, this.y, this.r * 0.2, this.x, this.y, this.r);
+        gradient.addColorStop(0, `rgba(200,255,255,${this.alpha})`);
+        gradient.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = gradient;
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      move() {
+        this.x += this.dx;
+        this.y += this.dy;
+        if (this.x < -this.r) this.x = w + this.r;
+        if (this.x > w + this.r) this.x = -this.r;
+        if (this.y < -this.r) this.y = h + this.r;
+        if (this.y > h + this.r) this.y = -this.r;
+      }
+    }
+
+    for (let i = 0; i < 20; i++) fogs.push(new Fog());
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      fogs.forEach(f => {
+        f.move();
+        f.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+</body>
+</html>
